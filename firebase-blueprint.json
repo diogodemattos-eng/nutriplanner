@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about the user and their nutritional goals.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastPlanAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "MealPlan": {
+      "title": "Meal Plan",
+      "description": "A generated meal plan for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner of the plan" },
+        "content": { "type": "string", "description": "The markdown content of the plan" },
+        "userData": { "type": "object", "description": "The user data used to generate this plan" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/mealPlans/{planId}": {
+      "schema": "MealPlan",
+      "description": "Stored meal plans"
+    }
+  }
+}
